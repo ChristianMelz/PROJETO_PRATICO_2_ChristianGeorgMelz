@@ -1,0 +1,81 @@
+
+let currentPageUrl = 'https://swapi.dev/api/people/';
+//let currentPageUrl = 'https://rickandmortyapi.com/api/character'
+
+window.onload = async () =>{
+    try {
+        await loadCharacters(currentPageUrl);
+    } catch (error) {
+        console.log(error);
+        alert('Erro ao carregar cards');
+    }
+}
+
+async function loadCharacters(url){
+    const mainContent = document.getElementById('main-contentID');
+    mainContent.innerHTML = ''//limpar os resultados anteriores
+
+    try {
+        const response = await fetch(url);    
+        const responseJson = await response.json();
+/*
+        responseJson.results.forEach((character) => {
+            const characterId = character.url.replace(/\D/g, "");
+
+            const card = document.createElement('div');
+            card.style.backgroundImage = `url('https://raw.githubusercontent.com/iamdustan/tiny-star-wars/master/public/assets/character-image/${characterId}.jpg')`;
+            
+           // card.style.backgroundImage = `url(${character.imageUrl})`;
+            card.className = "cards";
+
+        const characterNameBG = document.createElement('div');
+            characterNameBG.className = "character-name-bg";
+
+        const characterName = document.createElement('span');
+            characterName.className = "character-name";
+            characterName.innerText = `${character.name}`;
+
+            characterNameBG.appendChild(characterName);
+            card.appendChild(characterNameBG);
+        
+            mainContent.appendChild(card);
+    });
+  */ 
+//solucção para buscar as imagens dado pelo gemini
+
+    responseJson.results.forEach((character) => {
+    // Técnica mais segura: divide a string por '/' e pega o penúltimo elemento
+    const urlParts = character.url.split('/');
+    const characterId = urlParts[urlParts.length - 2];
+    const card = document.createElement('div');
+    
+    // Configurações da imagem para não repetir e centralizar
+    //card.style.backgroundImage = `url('https://raw.githubusercontent.com/iamdustan/tiny-star-wars/master/public/assets/character-image/${characterId}.jpg')`;
+    card.style.backgroundImage = `url('https://starwars-visualguide.com/assets/img/characters/${characterId}.jpg')`;
+    card.style.backgroundSize = "cover";
+    card.style.backgroundPosition = "center";
+    
+    card.className = "cards";
+
+    const characterNameBG = document.createElement('div');
+    characterNameBG.className = "character-name-bg";
+
+    const characterName = document.createElement('span');
+    characterName.className = "character-name";
+    characterName.innerText = `${character.name}`;
+
+    characterNameBG.appendChild(characterName);
+    card.appendChild(characterNameBG);
+
+    mainContent.appendChild(card);
+    console.log(`Personagem: ${character.name}, ID: ${characterId}, URL da Imagem: https://starwars-visualguide.com/assets/img/characters/${characterId}.jpg`);
+
+});
+
+    currentPageUrl = url;
+
+} catch (error) {
+    alert('Erro ao carregar os personagens');
+    console.log(error);
+    }
+}

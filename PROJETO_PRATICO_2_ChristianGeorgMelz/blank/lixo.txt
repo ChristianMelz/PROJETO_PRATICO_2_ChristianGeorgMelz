@@ -1,0 +1,157 @@
+
+
+        <a href="./index.html"> 
+            <div class="logo">
+            <img src="./assets/star-wars-logo.png" alt="logo" class="logo.img"/> 
+            <span class="logo-text">Characters</span>
+            </div>
+         </a>
+        
+
+        display:grid;
+    grid-template-columns: repeat(5,1fr);
+
+
+
+
+
+
+    .main-content{
+    width: 100%;
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 20px;
+    row-gap: 10px;
+    padding: 0 20px;
+}
+.cards{
+    width: 230px;
+    height: 470px;
+    background-position: 50% 50%;
+    background-size: cover;
+    display: flex;
+    align-items: end;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.5s;
+    padding: 5px;
+}
+
+.cards:hover{
+    transform: scale(1.02);
+}
+
+.character-name-bg{
+    width: 100%;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+.chracter-name{
+    font-family: 'Star Wars';
+    color: goldenrod;
+    font: 1rem;
+}
+
+
+
+end point para substituir a api do star wars
+
+let currentPageUrl = "https://rickandmortapi.com/api/character";
+
+ver a opção das imagens
+
+ver antes da aula 6
+
+aula 06 - retirada dos cards do index
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+            <div class="cards" style="background-image: url('https://static.wikia.nocookie.net/disney/images/7/7e/Lukeorgana_detail.png/revision/latest?cb=20171125102217&path-prefix=it');">
+                <div class="character-name-bg">
+                    <span class="character-name">Luke Skywalker</span>
+                </div>
+            </div>
+
+
+respostas do Gemini ao erro 
+
+O Erro
+Na linha: mainContent.appendChild = (card)
+
+O problema: Você está tentando atribuir um valor (usando =) a um método (função). Em JavaScript, para adicionar um elemento ao HTML, você deve chamar a função usando parênteses.
+
+A Linha Corrigida
+Substitua aquela linha por esta:
+
+JavaScript
+mainContent.appendChild(card);
+O que acontece se você não mudar?
+Se você deixar o sinal de =, o JavaScript vai substituir a função interna appendChild pelo objeto card. Resultado:
+
+O primeiro card não será adicionado à tela.
+
+No segundo personagem do loop, o código vai quebrar e dar um erro do tipo TypeError: mainContent.appendChild is not a function, porque você "estragou" a função original no primeiro passo.
+
+Uma dica de ouro: Como você está usando backgroundImage com uma URL fixa, todos os personagens terão a mesma imagem. Se a sua API (responseJson) trouxer um campo de imagem, você pode tornar isso dinâmico assim:
+
+JavaScript
+card.style.backgroundImage = `url(${character.image})`; // Ou o nome do campo da API
+Quer que eu te ajude a verificar se a sua API tem um campo de imagem específico para cada personagem?
+
